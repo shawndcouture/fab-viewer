@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15181c">
+<title>Part Editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315181c'/%3E%3Cpath d='M7 22 16 7l9 15z' fill='%23ffc400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/editor.css">
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body class="ed-body">
+<header class="topbar"><a class="brand" href="./" id="brand">Shop Floor Parts</a><div class="topbar-r"><span class="ed-tag">Part editor</span></div></header>
+
+<div class="ed">
+  <form class="ed-form" id="form" autocomplete="off">
+
+    <section class="ed-card ed-open">
+      <h2>Start</h2>
+      <p class="hint">Make a new part below, or load one that's already on the site to change it.</p>
+      <div class="row">
+        <label class="f grow"><span>Load existing part #</span><input id="loadId" placeholder="e.g. BRK-1001"></label>
+        <button type="button" class="btn btn-ghost" id="loadBtn">Load</button>
+        <button type="button" class="btn btn-ghost" id="newBtn">New blank</button>
+      </div>
+      <p class="ed-status" id="loadStatus"></p>
+    </section>
+
+    <section class="ed-card">
+      <h2>1. Part</h2>
+      <div class="grid">
+        <label class="f"><span>Part number *</span><input data-k="id" required placeholder="BRK-1001"></label>
+        <label class="f"><span>Revision</span><input data-k="rev" placeholder="A"></label>
+        <label class="f span2"><span>Description</span><input data-k="title" placeholder="Motor mount bracket"></label>
+        <label class="f"><span>Type</span><select data-k="type"><option value="sheet">Sheet metal part</option><option value="weldment">Weldment</option><option value="part">Part (machined, plate…)</option><option value="assembly">Assembly</option></select></label>
+        <label class="f"><span>Quantity to make</span><input data-k="qty" inputmode="numeric" placeholder="1"></label>
+        <label class="f span2"><span>Finish</span><input data-k="finish" list="finishes" placeholder="Powder coat, gloss black"></label>
+      </div>
+    </section>
+
+    <section class="ed-card">
+      <h2>2. 3D model</h2>
+      <p class="hint">In SOLIDWORKS: <b>File › Save As › STL (*.stl)</b>. Under Options pick <b>Binary</b>, units <b>Inches</b>, resolution <b>Fine</b>. GLB also works if your version offers it.</p>
+      <div class="grid">
+        <label class="f span2 drop"><span>Model file (.stl or .glb)</span><input type="file" id="modelFile" accept=".stl,.glb,.gltf"></label>
+        <label class="f"><span>Exported in</span><select data-k="modelUnits"><option value="in">Inches</option><option value="mm">Millimeters</option><option value="m">Meters</option></select></label>
+        <label class="f"><span>Model orientation</span><select data-k="upAxis"><option value="y">Y up (SOLIDWORKS default)</option><option value="z">Z up</option></select></label>
+      </div>
+      <p class="ed-status" id="modelStatus"></p>
+    </section>
+
+    <section class="ed-card">
+      <h2>3. Sheet metal</h2>
+      <p class="hint">Blank size is in SOLIDWORKS under the flat pattern's cut list properties: <b>Bounding Box Length</b> and <b>Bounding Box Width</b>. Lengths accept decimals, fractions (<code>6 13/16</code>) or mm (<code>172.5mm</code>).</p>
+      <div class="grid">
+        <label class="f span2"><span>Material</span><input data-k="material" list="materials" placeholder="A36 HR steel"></label>
+        <label class="f"><span>Gauge</span><input data-k="gauge" list="gauges" placeholder="11 GA"></label>
+        <label class="f"><span>Thickness (in)</span><input data-k="thickness" data-len inputmode="decimal" placeholder="0.1196"></label>
+        <label class="f"><span>Shear length (in)</span><input data-k="blank.length" data-len inputmode="decimal" placeholder="6.79"></label>
+        <label class="f"><span>Shear width (in)</span><input data-k="blank.width" data-len inputmode="decimal" placeholder="6"></label>
+      </div>
+      <h3>Bends</h3>
+      <div class="tbl-wrap"><table class="tbl" id="bendsTbl"><thead><tr><th>#</th><th>Angle °</th><th>Direction</th><th>Radius (in)</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+      <button type="button" class="btn btn-ghost btn-sm" data-add="bends">+ Add bend</button>
+    </section>
+
+    <section class="ed-card">
+      <h2>4. Weldment</h2>
+      <h3>Cut list</h3>
+      <details class="paste">
+        <summary>Paste from a SOLIDWORKS cut list</summary>
+        <p class="hint">In your drawing, right-click the cut list table › <b>Save As</b> › Excel. Open it, select the rows (headers too) and copy, then paste here. Columns found by name: ITEM NO., QTY, DESCRIPTION, LENGTH, ANGLE1, ANGLE2.</p>
+        <textarea id="pasteBox" rows="5" placeholder="ITEM NO.&#9;QTY.&#9;DESCRIPTION&#9;LENGTH&#9;ANGLE1&#9;ANGLE2"></textarea>
+        <div class="row"><button type="button" class="btn btn-sm" id="pasteBtn">Replace cut list with pasted rows</button><span class="ed-status" id="pasteStatus"></span></div>
+      </details>
+      <div class="tbl-wrap"><table class="tbl" id="cutListTbl"><thead><tr><th>Item</th><th>Qty</th><th>Description</th><th>Length (in)</th><th>Angle 1</th><th>Angle 2</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+      <button type="button" class="btn btn-ghost btn-sm" data-add="cutList">+ Add cut list line</button>
+      <h3>Parts in this weldment / assembly</h3>
+      <p class="hint">Sheet metal parts with their own page here: enter their part number and the shop can tap through to them.</p>
+      <div class="tbl-wrap"><table class="tbl" id="componentsTbl"><thead><tr><th>Qty</th><th>Part #</th><th>Description</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+      <button type="button" class="btn btn-ghost btn-sm" data-add="components">+ Add part</button>
+      <label class="f" style="margin-top:16px"><span>Welding instructions</span><textarea data-k="weld" rows="3" placeholder="3/16&quot; fillet all around"></textarea></label>
+    </section>
+
+    <section class="ed-card">
+      <h2>5. Notes</h2>
+      <label class="f"><span>One note per line</span><textarea data-k="notes" rows="4" placeholder="Deburr all edges"></textarea></label>
+    </section>
+
+    <section class="ed-card">
+      <h2>6. Extras (optional)</h2>
+      <p class="hint">Animation: in SOLIDWORKS a Motion Study can be saved as video. Phones need <b>MP4</b>, so convert an AVI first (e.g. with the free HandBrake app). Keep it under ~20 MB.</p>
+      <div class="grid">
+        <label class="f span2 drop"><span>Animation video (.mp4)</span><input type="file" id="animFile" accept="video/mp4,.mp4,.m4v,.webm"></label>
+        <label class="f span2 drop"><span>Drawing PDF</span><input type="file" id="pdfFile" accept="application/pdf,.pdf"></label>
+      </div>
+      <p class="ed-status" id="extraStatus"></p>
+    </section>
+  </form>
+
+  <aside class="ed-side">
+    <section class="ed-card ed-qr">
+      <h2>QR code for the drawing</h2>
+      <label class="f"><span>Site address</span><input id="siteUrl" placeholder="https://yourname.github.io/fab-viewer/"></label>
+      <div class="qr-box"><canvas id="qr" width="600" height="690"></canvas></div>
+      <p class="qr-url" id="qrUrl"></p>
+      <div class="row">
+        <button type="button" class="btn" id="dlZip">Download part package</button>
+        <button type="button" class="btn btn-ghost" id="dlQr">QR image only</button>
+      </div>
+      <p class="ed-status" id="pubStatus"></p>
+      <details class="how"><summary>How to publish</summary>
+        <ol>
+          <li>Unzip the package. It holds a <code>parts</code> folder.</li>
+          <li>Upload that <code>parts</code> folder to your site, merging with what's there (GitHub: <i>Add file › Upload files</i> and drag it in).</li>
+          <li>In your SOLIDWORKS drawing: <b>Insert › Picture</b>, pick <code>qr-….png</code>, place it in the title block (about 0.75″–1″ square).</li>
+        </ol>
+        <p>The QR includes the revision. If the drawing on the floor is older than the part on the site, the page warns the shop.</p>
+      </details>
+    </section>
+    <section class="ed-card ed-prev">
+      <h2>Preview</h2>
+      <div class="prev-phone">
+        <div class="part-head"><div class="pn-row"><h1 class="pn" id="pvId">—</h1><span class="rev" id="pvRev" hidden></span></div><p class="ptitle" id="pvTitle"></p></div>
+        <div class="viewport" id="pvViewport"><div class="vp-msg" id="pvMsg">Add a model file to see it here.</div><div class="vp-size" id="pvSize"></div></div>
+        <div class="info" id="pvInfo"></div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<datalist id="gauges"><option>7 GA</option><option>10 GA</option><option>11 GA</option><option>12 GA</option><option>14 GA</option><option>16 GA</option><option>18 GA</option><option>20 GA</option><option>22 GA</option><option>24 GA</option><option>3/16" plate</option><option>1/4" plate</option><option>3/8" plate</option><option>1/2" plate</option></datalist>
+<datalist id="materials"><option>A36 HR steel</option><option>A36 HR steel, P&amp;O</option><option>CR steel 1008</option><option>Galvanized G90</option><option>304 stainless #4</option><option>304 stainless 2B</option><option>5052-H32 aluminum</option><option>6061-T6 aluminum</option><option>A500 square tube</option></datalist>
+<datalist id="finishes"><option>Powder coat, gloss black</option><option>Powder coat, textured black</option><option>Paint, primer only</option><option>Galvanize</option><option>Raw, oiled</option><option>Brushed, no finish</option></datalist>
+
+<script type="module" src="assets/editor.js"></script>
+</body>
+</html>
