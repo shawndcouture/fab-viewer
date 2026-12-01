@@ -1,0 +1,36 @@
+{
+  "id": "ECO-D26",
+  "title": "Eco Depth 26\"",
+  "rev": "A",
+  "type": "sheet",
+  "units": "in",
+  "model": "model.stl",
+  "modelUnits": "in",
+  "material": "Satin",
+  "gauge": "16 GA",
+  "thickness": 0.0598,
+  "blank": {
+    "length": 1,
+    "width": 1
+  },
+  "bends": [
+    {
+      "angle": 90,
+      "direction": "UP"
+    },
+    {
+      "angle": 90,
+      "direction": "UP"
+    },
+    {
+      "angle": 90,
+      "direction": "UP"
+    }
+  ],
+  "weld": "1/8\" Fillet all around",
+  "finish": "Brushed, no finish",
+  "notes": [
+    "Deburr all edges"
+  ],
+  "updated": "2026-12-01"
+}
