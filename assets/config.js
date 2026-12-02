@@ -1,7 +1,7 @@
 // ===== Site settings — edit these two lines =====
 
 // Shown at the top of every page.
-export const SHOP_NAME = 'Shop Floor Parts';
+export const SHOP_NAME = 'ProVent HCE';
 
 // The web address where this site is hosted, ending in "/".
 // QR codes made in the editor point here, e.g. https://yourname.github.io/fab-viewer/

@@ -1,0 +1,52 @@
+# fab-viewer: ProVent HCE shop-floor QR app
+
+This app belongs to **ProVent HCE** (Quebec manufacturer of commercial kitchen hoods; brand outside Quebec:
+FAST / Fast Kitchen Hoods Inc.). Address used on drawings: 10400, BLVD DU GOLF, ANJOU, QUEBEC, H1J 2Y7,
+TÉLÉ: (514) 643-0642. The user is the draftsman (SolidWorks) and works in the controls department.
+
+It is one of several linked projects. The others live on the user's PC (Claude desktop session "ECO",
+not visible from a cloud chat):
+- **ECO unit model**: `D:\eco\ECO30-NOV30\ECO.SLDASM`, parametric (global variables `H` = interior height,
+  `W` = base width = interior width − 1/8"). ECO = grease filtration unit (prefilters → bag filters → absolute filters).
+- **Item code system** and **11x17 drawing template** (title block, logo, address).
+- Phone tech-support knowledge base.
+
+## How this app ties in
+- **The QR code goes in the drawing title block.** The template has room for a ~0.75–1" square picture.
+- **Part number = item code.** Use the codes below exactly, uppercase, no spaces.
+- One drawing per *base code* covers every size (the drawing carries a size table), so the QR / page id is the
+  **base code** (`ECO-T05`). Size variants (`ECO-T05-W24`, `-W36`…) differ only in the sized dimensions.
+  Supporting a size table on one page is a planned feature (not built yet).
+- Sample parts BRK-1001 and FRM-2001 are demos and can be deleted once real parts are in.
+- ⚠ `parts/ECO-D26` was entered as "Eco Depth 26"" with a placeholder 1 × 1 blank. In the code system,
+  ECO-D26 is part **#26 of the Dos (back) subassembly**, height-driven (`ECO-D26-H24` on an ECO-30). Fix the title
+  and blank from the real flat pattern before printing a QR for it.
+
+## Item code system (v3.2, 2026-12-01)
+Format `ECO-T05-W36` = family · section letter + the shop's old part number · size suffix.
+
+| Letter | Français (atelier) | English | Contents |
+|---|---|---|---|
+| T | Top | Top | top subassembly |
+| B | Bas | Bottom | bottom subassembly |
+| D | Dos | Back | back subassembly |
+| S | Support / Socle | Base | base frame (weldment) |
+| C | Caisson | Casing | outer panels, collar, flat bar |
+| P | Porte | Door | door panels P40 (big) / P41 (small), brackets + bracket covers (P40A/B, P41A/B), door assemblies P90 / P91 |
+| A | Accessoires | Accessories | plumbing box (A92 assy, A58 body, A59 door, A60 knob) |
+| H | Hardware | Hardware | lock, handle, door stop, hinge |
+| M | Multi | Multi | pieces used in several sections |
+
+- Special numbers: `00` = the whole subassembly of a section (`ECO-T00`), `50+` = new parts, `90+` = assemblies of
+  accessories/doors (`ECO-P90`, `ECO-P91`, `ECO-A92`).
+- Size suffix = nominal **interior filter opening**: widths `W24 W36 W48 W60 W72`, heights `H12 H24 H36 H48`,
+  both `W48H24` (width first), `00` = same in every size. The revision is never in the code (REV box).
+- Models (interior H × W): ECO-10 12¼×23 11/16 (H12 W24) · ECO-20 24¼×23 11/16 (H24 W24) · ECO-30 24¼×35¼ (H24 W36) ·
+  ECO-40 24¼×47¼ (H24 W48) · ECO-50 24¼×58¾ (H24 W60) · ECO-60 FLAT 24¼×70⅞ (H24 W72) · ECO-60 36¼×47¼ (H36 W48) ·
+  ECO-80 48¼×47¼ (H48 W48) · ECO-100 48¼×58¾ (H48 W60).
+- Gauges used: 16 GA = 0.0598", 18 GA = 0.0478" (steel); 4A casing piece is AISI 430.
+
+## Rules for working here
+- Never invent dimensions, blank sizes or gauges: take them from the SolidWorks flat pattern / cut list or ask.
+- Keep the shop language simple and bilingual-friendly (Québec shop French is fine).
+- The repo is **public**: no prices, customer names or job numbers.
