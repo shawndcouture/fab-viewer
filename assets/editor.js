@@ -6,7 +6,8 @@ import { SHOP_NAME, SITE_URL } from './config.js';
 
 const $ = id => document.getElementById(id);
 const form = $('form');
-$('brand').textContent = SHOP_NAME;
+$('brand').setAttribute('aria-label', `${SHOP_NAME} home`);
+$('brand').querySelector('img').alt = SHOP_NAME;
 
 const LISTS = {
   bends: { cols: [['angle', 'num', '90'], ['direction', ['UP', 'DOWN']], ['radius', 'len', '.125'], ['note', 'text', '']], blank: () => ({ angle: 90, direction: 'UP', radius: '', note: '' }) },

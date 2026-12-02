@@ -2,7 +2,7 @@
 import { ModelViewer } from './viewer3d.js';
 import { renderInfo, normalizePart, TYPE_LABEL } from './part-view.js';
 import { esc, len, getUnit, setUnit } from './format.js';
-import { SHOP_NAME } from './config.js';
+import { SHOP_NAME, SHOP_LINE, LOGO, LOGO_DARK } from './config.js';
 
 const app = document.getElementById('app');
 const ICON = {
@@ -24,7 +24,10 @@ function params() {
 function partPath(id) { return `parts/${encodeURIComponent(id)}/`; }
 
 function topBar(extra = '') {
-  return `<header class="topbar"><a class="brand" href="./">${esc(SHOP_NAME)}</a><div class="topbar-r">${extra}</div></header>`;
+  const logo = LOGO
+    ? `<img class="logo-light" src="${esc(LOGO)}" alt="${esc(SHOP_NAME)}" width="97" height="30">${LOGO_DARK ? `<img class="logo-dark" src="${esc(LOGO_DARK)}" alt="" width="97" height="30">` : ''}`
+    : esc(SHOP_NAME);
+  return `<header class="topbar"><a class="brand" href="./" aria-label="${esc(SHOP_NAME)} home">${logo}</a><div class="topbar-r">${extra}</div></header>`;
 }
 
 function unitToggle() {
@@ -40,10 +43,10 @@ async function showHome(message = '') {
       <h1>Find a part</h1>
       <p class="lead">Scan the QR code on the drawing with your phone camera, or type the part number.</p>
       ${message ? `<p class="alert">${message}</p>` : ''}
-      <form class="lookup" id="lookup"><label class="sr" for="q">Part number</label><input id="q" name="q" autocomplete="off" autocapitalize="characters" placeholder="Part number, e.g. BRK-1001" enterkeyhint="go"><button class="btn">Open</button></form>
+      <form class="lookup" id="lookup"><label class="sr" for="q">Part number</label><input id="q" name="q" autocomplete="off" autocapitalize="characters" placeholder="Item code, e.g. ECO-T05" enterkeyhint="go"><button class="btn">Open</button></form>
       <ul class="plist" id="plist"><li class="hint">Loading parts…</li></ul>
     </section>
-    <footer class="foot"><a href="editor.html">Add or edit a part</a></footer>`;
+    <footer class="foot"><span class="foot-co"><b>${esc(SHOP_NAME)}</b>${SHOP_LINE ? ` · ${esc(SHOP_LINE)}` : ''}</span><a href="editor.html">Add or edit a part</a></footer>`;
   const list = document.getElementById('plist');
   const q = document.getElementById('q');
   let parts = [];
@@ -91,9 +94,13 @@ async function showPart(id, drawingRev) {
   app.innerHTML = `${topBar(unitToggle())}
     <div class="part">
       <div class="part-head">
-        <div class="pn-row"><h1 class="pn">${esc(part.id || id)}</h1>${part.rev ? `<span class="rev">Rev ${esc(part.rev)}</span>` : ''}</div>
-        <p class="ptitle">${esc(part.title || '')}</p>
-        <p class="pmeta">${esc(TYPE_LABEL[part.type] || '')}${part.qty ? `<span class="qty">Make <b>${esc(part.qty)}</b></span>` : ''}</p>
+        <div class="tb-row">
+          <div class="tb-cell tb-code"><span class="tb-label">Item code</span><h1 class="pn">${esc(part.id || id)}</h1></div>
+          ${part.qty ? `<div class="tb-cell"><span class="tb-label">Qty</span><b class="tb-val">${esc(part.qty)}</b></div>` : ''}
+          ${part.rev ? `<div class="tb-cell"><span class="tb-label">Rev</span><span class="rev">${esc(part.rev)}</span></div>` : ''}
+        </div>
+        ${part.title ? `<div class="tb-title"><span class="tb-label">Title</span><p class="ptitle">${esc(part.title)}</p></div>` : ''}
+        ${TYPE_LABEL[part.type] ? `<p class="pmeta">${esc(TYPE_LABEL[part.type])}</p>` : ''}
         ${revWarn}
       </div>
       <div class="stage" id="stage">

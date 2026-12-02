@@ -1,6 +1,6 @@
 /* Part editor (office side) */
 .ed-body { background: var(--panel); }
-.ed-tag { font-size: 14px; color: #aab2bb; }
+.ed-tag { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 .ed { display: grid; gap: 16px; padding: 16px var(--gut-r) 48px var(--gut); max-width: 1400px; margin: 0 auto; }
 .ed-form, .ed-side { display: grid; gap: 16px; align-content: start; }
 .ed-card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
@@ -16,7 +16,7 @@
 .f > span { font-size: 14px; font-weight: 600; color: var(--muted); }
 .f input, .f select, .f textarea, .paste textarea, .tbl input, .tbl select { font: 16px "Barlow", system-ui, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid #b9c0c8; border-radius: 8px; padding: 10px 12px; min-height: 44px; width: 100%; }
 .f textarea, .paste textarea { resize: vertical; min-height: 80px; }
-.f input:focus, .f select:focus, .f textarea:focus, .tbl input:focus, .tbl select:focus, .paste textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: #8a6d00; }
+.f input:focus, .f select:focus, .f textarea:focus, .tbl input:focus, .tbl select:focus, .paste textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--accent); }
 .f input[type=file] { padding: 8px; background: var(--panel); border-style: dashed; }
 input.bad { border-color: var(--down) !important; background: color-mix(in srgb, var(--down) 10%, var(--bg)) !important; }
 .btn-sm { min-height: 40px; padding: 0 14px; font-size: 15px; margin-top: 8px; }
