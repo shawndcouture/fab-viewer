@@ -21,14 +21,15 @@ not visible from a cloud chat):
   `current` = the size the rest of the page describes; `null` blank shows "not modelled yet").
 - Page order: key facts (material, gauge, shear) → drawing PDF button (`"drawing": "drawing.pdf"` in the part folder)
   → Sizes → Notes → Bends → cut list / components → welding. No 3D-model download button, no bend-count box.
-- Last note on a page = the raw flat-pattern size at full precision, written `Unrounded shear: 34.6875" x 10.325306".`
-  (don't mention SolidWorks). Take it from the flat pattern's `Bounding-Box` sketch geometry (exact doubles), not from the
-  `Description` text, which SolidWorks rounds to 3 decimals (34.688 x 10.325).
+- Last note on a page = the raw flat-pattern size, written `Unrounded shear: 34.688" x 10.325".` (don't mention
+  SolidWorks). Take the exact value from the flat pattern's `Bounding-Box` sketch geometry, then show **3 decimals,
+  dropping trailing zeros** (23.75, not 23.750; 34.6875 → 34.688; 10.325306 → 10.325). Round half up after first
+  rounding to 6 decimals: the geometry can read 34.68749999999999, which must give 34.688, not 34.687.
 - Sample parts BRK-1001 and FRM-2001 are demos and can be deleted once real parts are in.
 - **Shear (blank) sizes come from SolidWorks**, never guessed: each part's configuration-specific `Description`
   property is an expression for the flat pattern's bounding box (`$PRPWLD:"Sheet<1>:Bounding Box Length" x …Width`).
   Round to the nearest 1/16" as on the drawings and keep the raw value in the "Unrounded shear" note.
-  `parts/ECO-D26` (H24: 23.75 × 10.325306 → 23 3/4" × 10 5/16") and `parts/ECO-T05` (W36: 34.6875 × 10.325306 →
+  `parts/ECO-D26` (H24: 23.75 × 10.325 → 23 3/4" × 10 5/16") and `parts/ECO-T05` (W36: 34.688 × 10.325 →
   34 11/16" × 10 5/16") use this.
 
 ## Item code system (v3.3, 2026-12-01)
