@@ -22,6 +22,7 @@
     { "angle": 90, "direction": "UP", "radius": 0.075 }
   ],
   "drawing": "drawing.pdf",
+  "drawingVersion": "fa882c85",
   "sizes": [
     { "code": "ECO-T05-W24", "models": ["ECO-10", "ECO-20"], "blank": null },
     { "code": "ECO-T05-W36", "models": ["ECO-30"], "blank": { "length": 34.6875, "width": 10.3125 }, "current": true },

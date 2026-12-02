@@ -19,6 +19,9 @@ not visible from a cloud chat):
   Each page has a **Sizes** table from `part.json` → `"sizes": [{ "code": "ECO-T05-W36", "models": ["ECO-30"],
   "blank": { "length": 34.6875, "width": 10.3125 } or null, "current": true }]` (one row per code, same code = same piece;
   `current` = the size the rest of the page describes; `null` blank shows "not modelled yet").
+- **Replacing a drawing PDF:** also set `"drawingVersion"` in part.json to the first 8 characters of the new PDF's
+  SHA-256 (`sha256sum drawing.pdf | cut -c1-8`). The link becomes `drawing.pdf?v=<that>`, so phones skip their cached
+  copy (GitHub Pages lets browsers keep files 10 minutes).
 - Page order: key facts (material, gauge, shear) → drawing PDF button (`"drawing": "drawing.pdf"` in the part folder)
   → Sizes → Notes → Bends → cut list / components → welding. No 3D-model download button, no bend-count box.
 - Last note on a page = the raw flat-pattern size, written `Unrounded shear: 34.688" x 10.325".` (don't mention

@@ -83,7 +83,8 @@ async function showPart(id, drawingRev) {
   const part = normalizePart(raw);
   const base = partPath(id);
   const files = {
-    drawing: part.drawing ? base + encodeURI(part.drawing) : '',
+    // ?v= changes whenever the PDF changes (part.json is always fetched fresh), so phones never show a cached old drawing
+    drawing: part.drawing ? base + encodeURI(part.drawing) + (part.drawingVersion ? `?v=${encodeURIComponent(part.drawingVersion)}` : '') : '',
     model: part.model ? base + encodeURI(part.model) : '',
   };
   document.title = `${part.id || id}${part.rev ? ' Rev ' + part.rev : ''} · ${part.title || SHOP_NAME}`;
