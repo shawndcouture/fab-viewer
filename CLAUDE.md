@@ -23,7 +23,7 @@ not visible from a cloud chat):
   Round to the nearest 1/16" as on the drawings and keep the raw value in a note. `parts/ECO-D26` uses this
   (H24: 23.750 × 10.325 → 23 3/4" × 10 5/16").
 
-## Item code system (v3.2, 2026-12-01)
+## Item code system (v3.3, 2026-12-01)
 Format `ECO-T05-W36` = family · section letter + the shop's old part number · size suffix.
 
 | Letter | Français (atelier) | English | Contents |
@@ -31,7 +31,7 @@ Format `ECO-T05-W36` = family · section letter + the shop's old part number · 
 | T | Top | Top | top subassembly |
 | B | Bas | Bottom | bottom subassembly |
 | D | Dos | Back | back subassembly |
-| S | Support / Socle | Base | base frame (weldment) |
+| F | Fond | Frame | base frame (weldment), `ECO-F01` |
 | C | Caisson | Casing | outer panels, collar, flat bar |
 | P | Porte | Door | door panels P40 (big) / P41 (small), brackets + bracket covers (P40A/B, P41A/B), door assemblies P90 / P91 |
 | A | Accessoires | Accessories | plumbing box (A92 assy, A58 body, A59 door, A60 knob) |
