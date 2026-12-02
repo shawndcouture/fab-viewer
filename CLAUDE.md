@@ -18,9 +18,10 @@ not visible from a cloud chat):
   **base code** (`ECO-T05`). Size variants (`ECO-T05-W24`, `-W36`…) differ only in the sized dimensions.
   Supporting a size table on one page is a planned feature (not built yet).
 - Sample parts BRK-1001 and FRM-2001 are demos and can be deleted once real parts are in.
-- ⚠ `parts/ECO-D26` was entered as "Eco Depth 26"" with a placeholder 1 × 1 blank. In the code system,
-  ECO-D26 is part **#26 of the Dos (back) subassembly**, height-driven (`ECO-D26-H24` on an ECO-30). Fix the title
-  and blank from the real flat pattern before printing a QR for it.
+- **Shear (blank) sizes come from SolidWorks**, never guessed: each part's configuration-specific `Description`
+  property is an expression for the flat pattern's bounding box (`$PRPWLD:"Sheet<1>:Bounding Box Length" x …Width`).
+  Round to the nearest 1/16" as on the drawings and keep the raw value in a note. `parts/ECO-D26` uses this
+  (H24: 23.750 × 10.325 → 23 3/4" × 10 5/16").
 
 ## Item code system (v3.2, 2026-12-01)
 Format `ECO-T05-W36` = family · section letter + the shop's old part number · size suffix.
