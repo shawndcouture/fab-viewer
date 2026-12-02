@@ -31,7 +31,7 @@
   "weld": "1/8\" Fillet all around",
   "finish": "Brushed, no finish",
   "sizes": [
-    { "code": "ECO-D26-H12", "models": ["ECO-10"], "blank": null },
+    { "code": "ECO-D26-H12", "models": ["ECO-10"], "blank": { "length": 11.75, "width": 10.3125 } },
     { "code": "ECO-D26-H24", "models": ["ECO-20", "ECO-30", "ECO-40", "ECO-50", "ECO-60 FLAT"], "blank": { "length": 23.75, "width": 10.3125 }, "current": true },
     { "code": "ECO-D26-H36", "models": ["ECO-60"], "blank": null },
     { "code": "ECO-D26-H48", "models": ["ECO-80", "ECO-100"], "blank": null }

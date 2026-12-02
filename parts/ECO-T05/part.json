@@ -22,12 +22,12 @@
     { "angle": 90, "direction": "UP", "radius": 0.075 }
   ],
   "drawing": "drawing.pdf",
-  "drawingVersion": "fa882c85",
+  "drawingVersion": "4a632233",
   "sizes": [
-    { "code": "ECO-T05-W24", "models": ["ECO-10", "ECO-20"], "blank": null },
+    { "code": "ECO-T05-W24", "models": ["ECO-10", "ECO-20"], "blank": { "length": 23.125, "width": 10.3125 } },
     { "code": "ECO-T05-W36", "models": ["ECO-30"], "blank": { "length": 34.6875, "width": 10.3125 }, "current": true },
-    { "code": "ECO-T05-W48", "models": ["ECO-40", "ECO-60", "ECO-80"], "blank": null },
-    { "code": "ECO-T05-W60", "models": ["ECO-50", "ECO-100"], "blank": null },
+    { "code": "ECO-T05-W48", "models": ["ECO-40", "ECO-60", "ECO-80"], "blank": { "length": 46.6875, "width": 10.3125 } },
+    { "code": "ECO-T05-W60", "models": ["ECO-50", "ECO-100"], "blank": { "length": 58.1875, "width": 10.3125 } },
     { "code": "ECO-T05-W72", "models": ["ECO-60 FLAT"], "blank": null }
   ],
   "notes": [
