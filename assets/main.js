@@ -105,7 +105,6 @@ async function showPart(id, drawingRev) {
       </div>
       <div class="stage" id="stage">
         <div class="viewport" id="viewport">
-          <div class="vp-size" id="vpSize"></div>
           <div class="mbar" id="mbar" hidden></div>
           <div class="vp-msg" id="vpMsg">${files.model ? 'Loading 3D model…' : 'No 3D model uploaded for this part.'}</div>
           ${part.animation ? `<div class="anim" id="anim" hidden><video id="video" src="${esc(base + encodeURI(part.animation))}" playsinline muted loop controls preload="none"></video></div>` : ''}
@@ -129,9 +128,6 @@ async function showPart(id, drawingRev) {
 
   const vp = document.getElementById('viewport');
   const mbar = document.getElementById('mbar');
-  const sizeEl = document.getElementById('vpSize');
-  let size = null;
-  const drawSize = () => { if (size) sizeEl.innerHTML = `Overall <b>${len(size.x)} × ${len(size.z)} × ${len(size.y)}</b>`; };
 
   let viewer;
   try {
@@ -163,7 +159,7 @@ async function showPart(id, drawingRev) {
 
   if (viewer && files.model) {
     viewer.load(files.model, { name: part.model, modelUnits: part.modelUnits || 'in', upAxis: part.upAxis || 'y' })
-      .then(r => { size = r.size; drawSize(); document.getElementById('vpMsg').remove(); })
+      .then(() => { document.getElementById('vpMsg').remove(); })
       .catch(e => { document.getElementById('vpMsg').textContent = e.message; });
   }
 
@@ -193,7 +189,7 @@ async function showPart(id, drawingRev) {
     if (!u) return;
     setUnit(u);
     document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.unit === u));
-    drawInfo(); drawSize();
+    drawInfo();
     if (viewer) { viewer.redrawLabels(); viewer._emit(); }
   });
 }
