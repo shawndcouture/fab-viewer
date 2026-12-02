@@ -21,11 +21,18 @@
     { "angle": 90, "direction": "DOWN", "radius": 0.075 },
     { "angle": 90, "direction": "UP", "radius": 0.075 }
   ],
+  "drawing": "drawing.pdf",
+  "sizes": [
+    { "code": "ECO-T05-W24", "models": ["ECO-10", "ECO-20"], "blank": null },
+    { "code": "ECO-T05-W36", "models": ["ECO-30"], "blank": { "length": 34.6875, "width": 10.3125 }, "current": true },
+    { "code": "ECO-T05-W48", "models": ["ECO-40", "ECO-60", "ECO-80"], "blank": null },
+    { "code": "ECO-T05-W60", "models": ["ECO-50", "ECO-100"], "blank": null },
+    { "code": "ECO-T05-W72", "models": ["ECO-60 FLAT"], "blank": null }
+  ],
   "notes": [
     "Holes: 10X Ø1/2\" THRU, 2X Ø3/16\" THRU (positions on the drawing).",
     "Goes on the top subassembly ECO-T00.",
-    "Size W36 (ECO-30). Same part, other widths: W24 = ECO-10/20, W48 = ECO-40/60/80, W60 = ECO-50/100, W72 = ECO-60 FLAT. Only W36 is loaded here.",
-    "Shear from the SolidWorks flat pattern: 34.688\" x 10.325\", rounded to the nearest 1/16\"."
+    "Unrounded shear: 34.688\" x 10.325\"."
   ],
   "updated": "2026-12-01"
 }

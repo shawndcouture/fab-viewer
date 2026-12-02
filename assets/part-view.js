@@ -13,6 +13,8 @@ export function normalizePart(raw) {
   p.bends = (p.bends || []).map(b => ({ ...b, radius: L(b.radius) }));
   p.cutList = (p.cutList || []).map(c => ({ ...c, length: L(c.length) }));
   p.components = p.components || [];
+  // Size variants of the same base code: [{ code, models: [...], blank: {length, width} | null, current }]
+  p.sizes = (p.sizes || []).map(s => ({ ...s, models: s.models || [], blank: s.blank ? { length: L(s.blank.length), width: L(s.blank.width) } : null }));
   p.notes = Array.isArray(p.notes) ? p.notes : String(p.notes || '').split('\n');
   p.notes = p.notes.map(s => String(s).trim()).filter(Boolean);
   return p;
@@ -56,13 +58,24 @@ export function renderInfo(raw, { unit = getUnit(), partHref = id => `?p=${encod
     const sub = unit === 'mm' ? '' : `${decimal(p.blank.length)}" × ${decimal(p.blank.width)}"`;
     tiles.push(tile('Shear (blank size)', main, sub, 'tile-wide tile-accent'));
   }
-  if (p.bends.length) tiles.push(tile('Bends', String(p.bends.length), p.bends.every(b => +b.angle === 90) ? 'all 90°' : ''));
   if (p.cutList.length) {
     const pcs = p.cutList.reduce((s, c) => s + (+c.qty || 1), 0);
     tiles.push(tile('Pieces to cut', String(pcs), `${p.cutList.length} line${p.cutList.length > 1 ? 's' : ''} on cut list`));
   }
   if (p.finish) tiles.push(tile('Finish', esc(p.finish)));
   if (tiles.length) out.push(`<section class="sec"><div class="tiles">${tiles.join('')}</div></section>`);
+
+  // ---- drawing ----
+  if (files.drawing) out.push(`<section class="sec sec-files"><a class="btn btn-wide" href="${esc(files.drawing)}" target="_blank" rel="noopener">Open the drawing (PDF)</a></section>`);
+
+  // ---- sizes (same base code in every ECO model) ----
+  if (p.sizes.length) {
+    const rows = p.sizes.map(s => `<tr${s.current ? ' class="is-cur"' : ''}><th scope="row">${esc(s.code || '')}${s.current ? '<span class="cur-tag">this page</span>' : ''}</th><td>${esc(s.models.join(', '))}</td><td>${s.blank ? `${len(s.blank.length, unit)} <span class="x">×</span> ${len(s.blank.width, unit)}` : '<span class="na">not modelled yet</span>'}</td></tr>`).join('');
+    out.push(`<section class="sec"><h2>Sizes</h2><div class="sizes-wrap"><table class="sizes"><thead><tr><th scope="col">Item code</th><th scope="col">ECO models</th><th scope="col">Shear</th></tr></thead><tbody>${rows}</tbody></table></div><p class="hint">Same code = same piece.</p></section>`);
+  }
+
+  // ---- notes ----
+  if (p.notes.length) out.push(`<section class="sec"><h2>Notes</h2><ul class="notes">${p.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>`);
 
   // ---- bends ----
   if (p.bends.length) {
@@ -95,15 +108,8 @@ export function renderInfo(raw, { unit = getUnit(), partHref = id => `?p=${encod
     out.push(`<section class="sec"><h2>Parts in this ${p.type === 'weldment' ? 'weldment' : 'assembly'}</h2><ul class="comps">${rows}</ul></section>`);
   }
 
-  // ---- weld + notes ----
+  // ---- weld ----
   if (p.weld) out.push(`<section class="sec"><h2>Welding</h2><p class="weld">${esc(p.weld).replace(/\n/g, '<br>')}</p></section>`);
-  if (p.notes.length) out.push(`<section class="sec"><h2>Notes</h2><ul class="notes">${p.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>`);
-
-  // ---- files ----
-  const links = [];
-  if (files.drawing) links.push(`<a class="btn btn-ghost" href="${esc(files.drawing)}" target="_blank" rel="noopener">Open drawing PDF</a>`);
-  if (files.model) links.push(`<a class="btn btn-ghost" href="${esc(files.model)}" download>Download 3D model</a>`);
-  if (links.length) out.push(`<section class="sec sec-files">${links.join('')}</section>`);
 
   if (!out.length) out.push('<section class="sec"><p class="hint">No fabrication details entered yet.</p></section>');
   return out.join('');

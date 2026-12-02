@@ -30,10 +30,15 @@
   ],
   "weld": "1/8\" Fillet all around",
   "finish": "Brushed, no finish",
+  "sizes": [
+    { "code": "ECO-D26-H12", "models": ["ECO-10"], "blank": null },
+    { "code": "ECO-D26-H24", "models": ["ECO-20", "ECO-30", "ECO-40", "ECO-50", "ECO-60 FLAT"], "blank": { "length": 23.75, "width": 10.3125 }, "current": true },
+    { "code": "ECO-D26-H36", "models": ["ECO-60"], "blank": null },
+    { "code": "ECO-D26-H48", "models": ["ECO-80", "ECO-100"], "blank": null }
+  ],
   "notes": [
     "Deburr all edges",
-    "Size H24 (interior height 24 1/4\"): same piece on ECO-20, 30, 40 and 50. ECO-10 (H12) is shorter, not loaded yet.",
-    "Shear from the SolidWorks flat pattern: 23.750\" x 10.325\", rounded to the nearest 1/16\"."
+    "Unrounded shear: 23.750\" x 10.325\"."
   ],
   "updated": "2026-12-01"
 }

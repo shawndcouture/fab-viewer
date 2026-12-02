@@ -16,12 +16,18 @@ not visible from a cloud chat):
 - **Part number = item code.** Use the codes below exactly, uppercase, no spaces.
 - One drawing per *base code* covers every size (the drawing carries a size table), so the QR / page id is the
   **base code** (`ECO-T05`). Size variants (`ECO-T05-W24`, `-W36`…) differ only in the sized dimensions.
-  Supporting a size table on one page is a planned feature (not built yet).
+  Each page has a **Sizes** table from `part.json` → `"sizes": [{ "code": "ECO-T05-W36", "models": ["ECO-30"],
+  "blank": { "length": 34.6875, "width": 10.3125 } or null, "current": true }]` (one row per code, same code = same piece;
+  `current` = the size the rest of the page describes; `null` blank shows "not modelled yet").
+- Page order: key facts (material, gauge, shear) → drawing PDF button (`"drawing": "drawing.pdf"` in the part folder)
+  → Sizes → Notes → Bends → cut list / components → welding. No 3D-model download button, no bend-count box.
+- Last note on a page = the raw flat-pattern size, written `Unrounded shear: 34.688" x 10.325".` (don't mention SolidWorks).
 - Sample parts BRK-1001 and FRM-2001 are demos and can be deleted once real parts are in.
 - **Shear (blank) sizes come from SolidWorks**, never guessed: each part's configuration-specific `Description`
   property is an expression for the flat pattern's bounding box (`$PRPWLD:"Sheet<1>:Bounding Box Length" x …Width`).
-  Round to the nearest 1/16" as on the drawings and keep the raw value in a note. `parts/ECO-D26` uses this
-  (H24: 23.750 × 10.325 → 23 3/4" × 10 5/16").
+  Round to the nearest 1/16" as on the drawings and keep the raw value in the "Unrounded shear" note.
+  `parts/ECO-D26` (H24: 23.750 × 10.325 → 23 3/4" × 10 5/16") and `parts/ECO-T05` (W36: 34.688 × 10.325 →
+  34 11/16" × 10 5/16") use this.
 
 ## Item code system (v3.3, 2026-12-01)
 Format `ECO-T05-W36` = family · section letter + the shop's old part number · size suffix.
